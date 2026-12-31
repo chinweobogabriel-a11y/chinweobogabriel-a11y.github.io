@@ -81,7 +81,7 @@
   nav a.cta:hover{background:var(--accent);color:var(--accent-ink);opacity:.92}
   @media(max-width:560px){
     .brand > span:last-child{display:none}
-    nav a{padding:10px 10px;font-size:14px}
+    nav a{padding:10px 7px;font-size:13.5px}
   }
 
   /* Hero */
@@ -177,6 +177,33 @@
   .interest .big{font-family:"Lora",serif;font-size:28px;line-height:1.2;margin:0 0 10px;font-weight:600}
   .interest p{font-size:14.5px;margin:0}
 
+  /* Projects */
+  .project{
+    display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,34px);
+    align-items:start;
+    background:var(--surface);border:1px solid var(--line);border-radius:24px;
+    padding:clamp(24px,4vw,40px);box-shadow:var(--shadow);
+  }
+  .project-mark{
+    width:72px;height:72px;border-radius:20px;flex:0 0 72px;
+    display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent);
+  }
+  .project-mark svg{width:34px;height:34px}
+  .project h3{font-family:"Lora",serif;font-size:clamp(26px,3.4vw,34px);margin:0 0 10px;font-weight:600;line-height:1.2}
+  .project p{color:var(--muted);margin:0 0 18px;font-size:16.5px;max-width:68ch}
+  .project p strong{color:var(--ink)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 24px;padding:0}
+  .tags li{
+    font-size:13px;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);border-radius:999px;padding:6px 12px;
+  }
+  @media(max-width:560px){
+    .project{grid-template-columns:1fr}
+    .project-mark{width:60px;height:60px;border-radius:16px}
+    .project-mark svg{width:28px;height:28px}
+  }
+
   /* Contact */
   .contact{
     text-align:center;padding:clamp(36px,6vw,64px) 22px;
@@ -214,6 +241,7 @@
     <nav aria-label="Page sections">
       <a href="#about">About</a>
       <a href="#qualifications">Qualifications</a>
+      <a href="#projects">Projects</a>
       <a class="cta" href="#contact">Contact</a>
     </nav>
   </div>
@@ -301,6 +329,37 @@
         <p>Designing and building applications — the work I want to do more of, and the best reason to get in touch.</p>
       </aside>
     </div>
+  </section>
+
+  <section id="projects" aria-labelledby="projects-heading">
+    <div class="section-head">
+      <h2 id="projects-heading">Projects</h2>
+      <p>Apps I&rsquo;ve been building.</p>
+    </div>
+    <article class="project">
+      <div class="project-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      </div>
+      <div>
+        <h3>Bill Alert</h3>
+        <p>
+          <strong>Bill Alert</strong> is an Android bill-reminder app that helps users track
+          their bills and get reminded before they are due. It is built with Kotlin and
+          Jetpack Compose, with ViewModels, scheduled reminder notifications, and Supabase.
+        </p>
+        <ul class="tags" aria-label="Technologies used">
+          <li>Android</li>
+          <li>Kotlin</li>
+          <li>Jetpack Compose</li>
+          <li>Notifications</li>
+          <li>Supabase</li>
+        </ul>
+        <a class="btn btn-primary" href="https://github.com/billalertapp-stack/Bill-Alert" target="_blank" rel="noopener noreferrer">
+          View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
+      </div>
+    </article>
   </section>
 
   <section id="contact" aria-labelledby="contact-heading">
